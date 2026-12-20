@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Listening Night Sync &mdash; Dec 20, 2026</title>
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --card: #212121;
+    --border: #333333;
+    --text: #e6e6e6;
+    --muted: #9a9a9a;
+    --blue: #58a6ff;
+    --green: #3fb950;
+    --green-text: #7ee787;
+    --green-bg: #1b2d1f;
+    --green-border: #2ea043;
+    --amber: #d29922;
+    --red-text: #ff9a92;
+    --red-bg: #2d1a1a;
+    --red-border: #a0392e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    padding: 40px 24px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 36px 0 14px; }
+  .callout {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green-text);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat {
+    flex: 1 1 160px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .stat .num { font-size: 26px; font-weight: 700; }
+  .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; }
+  .card {
+    flex: 1 1 380px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .card .name { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 600; color: var(--blue); }
+  .card .meta { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+  .card .desc { font-size: 13px; }
+  .card code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+  .caption { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-top: 1px solid var(--border); }
+  .chart {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 8px;
+  }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .callout.warn {
+    background: #2b2410;
+    border-color: #8a6d1f;
+    color: #f0c669;
+  }
+  .callout.bad {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red-text);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Social Listening Night Sync &mdash; Dec 20, 2026</h1>
+  <div class="subtitle">Cron window 04:00&ndash;05:00 UTC &middot; Sources: Mezmo production and staging job logs (03:30&ndash;07:10 UTC), re-read after the window closed. Search starts at 07:10 or later are 0 through 07:15. MongoDB MCP had no connection string available, so <code>KeywordMentions</code> and <code>KeywordDailyMetrics</code> were not read. Per-platform volumes are exact sums of Mezmo search-job <code>result.count</code> values whose Job done line is inside the window, plus landed collect-scrape records in that same window. Inserted is the sum of sentiment <code>analyzed</code> values inside the window. Costs are estimated from those volumes. No Sentry source was connected. A histogram of <code>searchVideos failed</code> is 213, all production <code>app:job</code>, and none of those lines are at or after 07:10. <code>level:==err</code> is 0. <code>[Sentry] socialListening</code> is 0.</div>
+
+  <div class="callout warn">
+&#9888; <strong>Job failed is 0 and Job cancelled is 0, but 5 production lines say the X counts API failed.</strong> The phrase is <code>X counts API failed, skipping twitter metrics</code>. Metrics completed 551 of 551, so the counts call failed inside jobs that still finished. Billed counts calls are 546 of 551. This report does not call any keyword stuck in <code>syncing</code>, because MongoDB was not read.
+<br><br>
+&#9888; <strong>213 lines inside the window say searchVideos failed. The YouTube search jobs still finished.</strong> All 213 are production <code>app:job</code>, and the 07:00 one-minute histogram through 07:15 is 0. YouTube started 539 and completed 539. <code>getVideoDetails failed</code> was 0. <code>level:==err</code> is 0, and <code>[Sentry] socialListening</code> is 0.
+<br><br>
+&#9888; <strong>7 TikTok scrape jobs were still running at count 0 when the window closed, and 2 digest jobs saved an empty list.</strong> Collect-scrape started 19 and completed 19. Completions are TikTok 18 and Facebook 1. TikTok outcomes are 7 running at 0 and 11 landed. Facebook landed 1 at count 0. Running records are not gathered. Production digest completed 23 of 23: 21 saved 7 and 14, and 2 saved an empty list. Staging digest completed 4 of 4 and saved 7 and 14. Every failed list was empty. Empty saves are not Job failed.
+<br><br>
+&#9989; <strong>16,967 mentions were inserted from 20,831 records gathered (81%). Estimated spend is $49.5945925.</strong> The stat strip rounds that to $49.59. The 4dp cost column sums to $49.5946, which equals the exact total rounded half up to 4dp. The platform 2dp chart labels sum to $49.60, which does not match the stat. The vendor 2dp labels also sum to $49.60. Costs are estimated. <code>KeywordDailyMetrics</code> was not read. YouTube inserted 3,163 against 3,150 gathered (100%). This report does not assign that gap.
+<br><br>
+&#9989; <strong>Not faults.</strong> Both production crons logged a completion. Logged <code>keywordsProcessed</code> is 1 + 0 + 531 + 7 = 539, and the four spawn lines match those counts. Logged durations equal the timestamp deltas. Search started 4,312 and completed 4,312. The start-date cohorts inside the window sum to 4,312. Analyze started 4,324 and completed 4,324. <code>provider_unavailable</code> was 0. <code>credits depleted</code> was 0. <code>monthly spend cap</code> was 0. <code>invalid schema</code> was 0. <code>workTimeout exceeded</code> on a social-listening type was 0. Cancelled on the exact <code>Job cancelled</code> query for social listening is 0. Production brand searches are 531 on every platform, matching the 531 production spawn. Priority is 1 on all 4,312 search starts. Retried is 0. Priority &minus;1 is 0. 11 WARN lines inside the window match disabling social listening, and 6 further WARN lines are slow TRPC queries. They are not Job failed, and no company identifier is copied here.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">539</div><div class="lbl">Keywords synced</div></div>
+    <div class="stat"><div class="num">9,237</div><div class="lbl">Jobs spawned + completed</div></div>
+    <div class="stat"><div class="num">0 / 0</div><div class="lbl">Jobs failed / cancelled</div></div>
+    <div class="stat"><div class="num">16,967</div><div class="lbl">New mentions inserted</div></div>
+    <div class="stat"><div class="num">$49.59</div><div class="lbl">API spend (today, UTC, est.)</div></div>
+  </div>
+
+  <h2>Cron runs</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="name">socialListeningTopicSync</div>
+      <div class="meta">production &middot; 04:00:01.245 UTC &middot; duration 4.9s &middot; 1 keyword</div>
+      <div class="desc">Done at 04:00:06.120. Logged duration 4,875&nbsp;ms, equal to the timestamp delta. Result <code>{ keywordsProcessed: 1 }</code>. Topics re-sync weekly (7-day freshness). The cron logged found 246 idle of 246 active keywords and spawned 1, so 245 were left unenqueued by the 7-day rule. December&nbsp;13 production searches are 8, one on every platform. Staging started at 04:00:00.448, 797&nbsp;ms earlier, logged 274&nbsp;ms, and was done at 04:00:00.722. Staging returned <code>{ keywordsProcessed: 0 }</code>. Staging found 1 idle of 1 and spawned 0. The env label on the staging line says production. The host value is the word staging.</div>
+    </div>
+    <div class="card">
+      <div class="name">socialListeningBrandSync</div>
+      <div class="meta">production &middot; 05:00:01.149 UTC &middot; duration 268.2s &middot; 531 keywords</div>
+      <div class="desc">Done at 05:04:29.332. Logged duration 268,183&nbsp;ms, equal to the timestamp delta. Result <code>{ keywordsProcessed: 531 }</code>. Brands re-sync daily (24-hour freshness). The cron logged found 531 idle of 531 active keywords and spawned 531, so every idle brand keyword was enqueued. December&nbsp;19 production searches are 520 on every platform. December&nbsp;18 production searches are 11 on every platform. 520 + 11 = 531. Staging started at 05:00:00.873, 276&nbsp;ms earlier, logged 3,593&nbsp;ms, and was done at 05:00:04.466. Staging returned <code>{ keywordsProcessed: 7 }</code>. Staging found 7 idle of 7 and spawned 7. Staging brand searches are 56: 7 keywords on start date December&nbsp;19, 8 platforms each. The env label on the staging line says production. The host value is the word staging.</div>
+    </div>
+  </div>
+  <p class="caption">Both production crons logged a completion. Logged keywordsProcessed sums to 539, and the four spawn lines are 1, 0, 531, and 7. Staging topic started 797&nbsp;ms before production. Staging brand started 276&nbsp;ms before production. Start date December&nbsp;19 is 4,216 searches, 527 on every platform (520 production and 7 staging). Start date December&nbsp;18 is 88 searches, 11 on every platform, all production. Start date December&nbsp;13 is 8 searches, 1 on every platform. Start date December&nbsp;12 is 0. 4,216 + 88 + 8 = 4,312. Retried is 0 on the search-start query <code>retried:1</code>. The 15-minute search-start buckets inside the window are 04:00 = 8, 04:15 = 0, 04:30 = 0, 04:45 = 0, 05:00 = 686, 05:15 = 550, 05:30 = 560, 05:45 = 550, 06:00 = 552, 06:15 = 628, 06:30 = 550, 06:45 = 217, and 07:00 = 11. The 07:00 bucket is the minutes 07:01 (10) and 07:03 (1). Starts at 07:10 or later are 0 through 07:15.</p>
+
+  <h2>Mentions: gathered vs inserted per platform</h2>
+  <div class="chart">
+    <svg viewBox="0 0 820 340" width="100%" role="img" aria-label="Grouped bars of mentions gathered versus inserted per platform">
+      <line x1="40" y1="280" x2="790" y2="280" stroke="#3a3a3a" stroke-width="1"/>
+      <rect x="45" y="80" width="18" height="200" fill="#58a6ff"/>
+      <rect x="67" y="85" width="18" height="195" fill="#3fb950"/>
+      <text x="65" y="72" text-anchor="middle" font-size="10" fill="#8b949e">7,280 / 7,092</text>
+      <text x="65" y="298" text-anchor="middle" font-size="11" fill="#c9d1d9">Web</text>
+      <rect x="135" y="164" width="18" height="116" fill="#58a6ff"/>
+      <rect x="157" y="164" width="18" height="116" fill="#3fb950"/>
+      <text x="155" y="156" text-anchor="middle" font-size="10" fill="#8b949e">4,206 / 4,205</text>
+      <text x="155" y="298" text-anchor="middle" font-size="11" fill="#c9d1d9">Twitter/X</text>
+      <rect x="225" y="193" width="18" height="87" fill="#58a6ff"/>
+      <rect x="247" y="193" width="18" height="87" fill="#3fb950"/>
+      <text x="245" y="185" text-anchor="middle" font-size="10" fill="#8b949e">3,150 / 3,163</text>
+      <text x="245" y="298" text-anchor="middle" font-size="11" fill="#c9d1d9">YouTube</text>
+      <rect x="315" y="225" width="18" height="55" fill="#58a6ff"/>
+      <rect x="337" y="257" width="18" height="23" fill="#3fb950"/>
+      <text x="335" y="217" text-anchor="middle" font-size="10" fill="#8b949e">2,009 / 822</text>
+      <text x="335" y="298" text-anchor="middle" font-size="11" fill="#c9d1d9">Instagram</text>
+      <rect x="405" y="237" width="18" height="43" fill="#58a6ff"/>
+      <rect x="427" y="263" width="18" height="17" fill="#3fb950"/>
+      <text x="425" y="229" text-anchor="middle" font-size="10" fill="#8b949e">1,561 / 621</text>
+      <text x="425" y="298" text-anchor="middle" font-size="11" fill="#c9d1d9">Facebook</text>
+      <rect x="495" y="239" width="18" height="41" fill="#58a6ff"/>
+      <rect x="517" y="268" width="18" height="12" fill="#3fb950"/>
+      <text x="515" y="231" text-anchor="middle" font-size="10" fill="#8b949e">1,489 / 422</text>
+      <text x="515" y="298" text-anchor="middle" font-size="11" fill="#c9d1d9">LinkedIn</text>
+      <rect x="585" y="261" width="18" height="19" fill="#58a6ff"/>
+      <rect x="607" y="271" width="18" height="9" fill="#3fb950"/>
+      <text x="605" y="253" text-anchor="middle" font-size="10" fill="#8b949e">697 / 333</text>
+      <text x="605" y="298" text-anchor="middle" font-size="11" fill="#c9d1d9">TikTok</text>
+      <rect x="675" y="268" width="18" height="12" fill="#58a6ff"/>
+      <rect x="697" y="272" width="18" height="8" fill="#3fb950"/>
+      <text x="695" y="260" text-anchor="middle" font-size="10" fill="#8b949e">439 / 309</text>
+      <text x="695" y="298" text-anchor="middle" font-size="11" fill="#c9d1d9">Reddit</text>
+      <rect x="45" y="316" width="10" height="10" fill="#58a6ff"/>
+      <text x="61" y="325" font-size="11" fill="#8b949e">Gathered (billed API records)</text>
+      <rect x="255" y="316" width="10" height="10" fill="#3fb950"/>
+      <text x="271" y="325" font-size="11" fill="#8b949e">Inserted (new mentions)</text>
+    </svg>
+  </div>
+  <p class="caption">Gathered = billed API records from search <code>result.count</code> sums for Job done lines inside 03:30&ndash;07:10 UTC, plus landed collect-scrape records in that window (Facebook 0, TikTok 67). Inserted = sentiment <code>analyzed</code> sums for jobs inside 03:30&ndash;07:10 UTC. Lines at 07:10 or later are excluded. MongoDB was not read, so this is not a <code>KeywordMentions.createdAt</code> count. Running scrape jobs are not included. Search starts and completions at or after 07:10 are 0. YouTube, Twitter, Instagram, LinkedIn, Web, and Reddit logged no scrape completions. YouTube inserted more than it gathered. This report does not assign that gap.</p>
+  <table>
+    <thead>
+      <tr><th>Platform</th><th class="num">Gathered</th><th class="num">Inserted</th><th class="num">Insert rate</th><th class="num">Keywords w/ new mentions</th><th class="num">API calls</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Web</td><td class="num">7,280</td><td class="num">7,092</td><td class="num">97%</td><td class="num">332</td><td class="num">539</td><td>201 of 539 searches returned count 0. Max search count 69. 17 searches returned 50 or more. No scrape jobs. Analyze jobs 539.</td></tr>
+      <tr><td>Twitter/X</td><td class="num">4,206</td><td class="num">4,205</td><td class="num">100%</td><td class="num">183</td><td class="num">539</td><td>355 of 539 searches returned count 0. 23 searches returned 50, which is the max. No scrape jobs. Analyze jobs 539.</td></tr>
+      <tr><td>YouTube</td><td class="num">3,150</td><td class="num">3,163</td><td class="num">100%</td><td class="num">191</td><td class="num">539</td><td>348 of 539 searches returned count 0. 3 searches returned 50, which is the max. No scrape jobs. Analyze jobs 539. Inserted exceeds gathered. searchVideos lines inside the window are 213 and are not a separate Job failed.</td></tr>
+      <tr><td>Instagram</td><td class="num">2,009</td><td class="num">822</td><td class="num">41%</td><td class="num">192</td><td class="num">539</td><td>293 of 539 searches returned count 0. Max search count 44. No search returned 50 or more. No scrape jobs. Analyze jobs 539.</td></tr>
+      <tr><td>Facebook</td><td class="num">1,561</td><td class="num">621</td><td class="num">40%</td><td class="num">167</td><td class="num">539</td><td>310 of 539 searches returned count 0. Max search count 46. No search returned 50 or more. Search rows 1,561 plus landed scrape 0. One scrape job landed at 0. One search completed at count 0 with skipped handed_off. Analyze jobs 540.</td></tr>
+      <tr><td>LinkedIn</td><td class="num">1,489</td><td class="num">422</td><td class="num">28%</td><td class="num">96</td><td class="num">539</td><td>403 of 539 searches returned count 0. Max search count 67. 11 searches returned 50 or more. No scrape jobs. Analyze jobs 539.</td></tr>
+      <tr><td>TikTok</td><td class="num">697</td><td class="num">333</td><td class="num">48%</td><td class="num">101</td><td class="num">539</td><td>425 of 539 searches returned count 0. Max search count 26. No search returned 50 or more. Search rows 630 plus landed scrape 67. In-window scrape jobs 18: 7 running at 0 and 11 landed. Eleven searches completed at count 0 with skipped handed_off. Analyze jobs 550.</td></tr>
+      <tr><td>Reddit</td><td class="num">439</td><td class="num">309</td><td class="num">70%</td><td class="num">95</td><td class="num">539</td><td>423 of 539 searches returned count 0. Max search count 24. No search returned 50 or more. No scrape jobs. Analyze jobs 539.</td></tr>
+      <tr class="total"><td>Total</td><td class="num">20,831</td><td class="num">16,967</td><td class="num">81%</td><td class="num">1,357</td><td class="num">4,312</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="caption">Search completions are 539 on every platform. Sentiment completed 539, 539, 539, 539, 540, 539, 550, and 539 on Web, Twitter, YouTube, Instagram, Facebook, LinkedIn, TikTok, and Reddit. The keyword cells are non-zero sentiment jobs inside the window. Their sum is 1,357, which is not the synced-keyword total. Analyze jobs completed are 4,324. Search completions minus analyze completions are Web 0, Twitter 0, YouTube 0, Instagram 0, Facebook &minus;1, LinkedIn 0, TikTok &minus;11, and Reddit 0, which sum to &minus;12. The extra 12 analyze jobs match the 12 landed scrape jobs. Insert rates are inserted / gathered, rounded half up. API calls are completed searches. The 546 billed X counts calls are not in that column.</p>
+
+  <h2>Cost breakdown per platform</h2>
+  <div class="chart">
+    <svg viewBox="0 0 720 322" width="100%" role="img" aria-label="Horizontal bars of estimated API cost per platform">
+      <text x="130" y="24" text-anchor="end" font-size="12" fill="#c9d1d9">Twitter/X</text>
+      <rect x="140" y="10" width="420" height="20" fill="#d29922"/>
+      <text x="568" y="24" font-size="12" fill="#e6e6e6">$26.49</text>
+      <text x="130" y="58" text-anchor="end" font-size="12" fill="#c9d1d9">Web</text>
+      <rect x="140" y="44" width="186" height="20" fill="#d29922"/>
+      <text x="334" y="58" font-size="12" fill="#e6e6e6">$11.73</text>
+      <text x="130" y="92" text-anchor="end" font-size="12" fill="#c9d1d9">Instagram</text>
+      <rect x="140" y="78" width="61" height="20" fill="#d29922"/>
+      <text x="209" y="92" font-size="12" fill="#e6e6e6">$3.82</text>
+      <text x="130" y="126" text-anchor="end" font-size="12" fill="#c9d1d9">Facebook</text>
+      <rect x="140" y="112" width="50" height="20" fill="#d29922"/>
+      <text x="198" y="126" font-size="12" fill="#e6e6e6">$3.15</text>
+      <text x="130" y="160" text-anchor="end" font-size="12" fill="#c9d1d9">LinkedIn</text>
+      <rect x="140" y="146" width="35" height="20" fill="#d29922"/>
+      <text x="183" y="160" font-size="12" fill="#e6e6e6">$2.23</text>
+      <text x="130" y="194" text-anchor="end" font-size="12" fill="#c9d1d9">TikTok</text>
+      <rect x="140" y="180" width="17" height="20" fill="#d29922"/>
+      <text x="165" y="194" font-size="12" fill="#e6e6e6">$1.05</text>
+      <text x="130" y="228" text-anchor="end" font-size="12" fill="#c9d1d9">Reddit</text>
+      <rect x="140" y="214" width="10" height="20" fill="#d29922"/>
+      <text x="158" y="228" font-size="12" fill="#e6e6e6">$0.66</text>
+      <text x="130" y="262" text-anchor="end" font-size="12" fill="#c9d1d9">OpenAI</text>
+      <rect x="140" y="248" width="7" height="20" fill="#d29922"/>
+      <text x="155" y="262" font-size="12" fill="#e6e6e6">$0.47</text>
+      <text x="130" y="296" text-anchor="end" font-size="12" fill="#c9d1d9">YouTube</text>
+      <rect x="140" y="282" width="2" height="20" fill="#d29922"/>
+      <text x="150" y="296" font-size="12" fill="#e6e6e6">$0.00</text>
+    </svg>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Source</th><th class="num">Cost</th><th class="num">Share</th><th class="num">$/mention</th><th>Pricing</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Twitter/X</td><td class="num">$26.4900</td><td class="num">53%</td><td class="num">$0.0063</td><td>$0.005 &times; 4,206 tweets + $0.01 &times; 546 counts calls</td></tr>
+      <tr><td>Web</td><td class="num">$11.7285</td><td class="num">24%</td><td class="num">$0.0017</td><td>$0.0015 &times; 539 completed keywords + $0.0015 &times; 7,280 records</td></tr>
+      <tr><td>Instagram</td><td class="num">$3.8220</td><td class="num">8%</td><td class="num">$0.0046</td><td>$0.0015 &times; 539 completed keywords + $0.0015 &times; 2,009 records</td></tr>
+      <tr><td>Facebook</td><td class="num">$3.1500</td><td class="num">6%</td><td class="num">$0.0051</td><td>$0.0015 &times; 539 completed keywords + $0.0015 &times; 1,561 records</td></tr>
+      <tr><td>LinkedIn</td><td class="num">$2.2335</td><td class="num">5%</td><td class="num">$0.0053</td><td>$0.0015 &times; 1,489 gathered records</td></tr>
+      <tr><td>TikTok</td><td class="num">$1.0455</td><td class="num">2%</td><td class="num">$0.0031</td><td>$0.0015 &times; 697 gathered records</td></tr>
+      <tr><td>Reddit</td><td class="num">$0.6585</td><td class="num">1%</td><td class="num">$0.0021</td><td>$0.0015 &times; 439 gathered records</td></tr>
+      <tr><td>OpenAI</td><td class="num">$0.4666</td><td class="num">1%</td><td class="num">&mdash;</td><td>$0.0000275 &times; 16,967 inserted mentions</td></tr>
+      <tr><td>YouTube</td><td class="num">$0.0000</td><td class="num">0%</td><td class="num">&mdash;</td><td>Free Data API tier</td></tr>
+      <tr class="total"><td>Total</td><td class="num">$49.5946</td><td class="num">100%</td><td class="num">$0.0029</td><td>Displayed 4dp column sums to $49.5946. Exact sum $49.5945925. Stat $49.59 is that exact total rounded half up to cents. OpenAI $0.4665925 displays as $0.4666.</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">Costs are estimated. MongoDB had no connection, so KeywordDailyMetrics was not read. Web, Instagram, and Facebook add $0.0015 per keyword whose search completed (539 each) to $0.0015 per gathered record, and gathered includes landed scrape records. Reddit, TikTok, and LinkedIn are $0.0015 per gathered record. Twitter is $0.005 &times; 4,206 tweets plus $0.01 &times; 546 counts calls. Five production counts-call failures are excluded, so billed counts calls are 546 of 551 in-window metrics completions, including 7 staging. YouTube is the free Data API tier. OpenAI is $0.0000275 per inserted mention, which is $0.4665925 and displays as $0.4666. Shares are largest-remainder integers and sum to 100. The 4dp column sums to $49.5946, which is also the exact total rounded half up to 4dp. The exact sum is $49.5945925. The platform 2dp chart labels sum to $49.60, which does not match the stat $49.59. The vendor 2dp labels also sum to $49.60. The stat is the exact total rounded half up to $49.59, and the labels are not adjusted. $/mention is cost / inserted, rounded half up to 4dp, and is a dash for YouTube and OpenAI. The 2026-09-01 pricing fixture still reproduces $1.2305500, including Bright Data $0.6345.</p>
+
+  <h2>Spend by vendor</h2>
+  <div class="chart">
+    <svg viewBox="0 0 720 118" width="100%" role="img" aria-label="Horizontal bars of estimated spend by vendor">
+      <text x="130" y="24" text-anchor="end" font-size="12" fill="#c9d1d9">X API</text>
+      <rect x="140" y="10" width="420" height="20" fill="#58a6ff"/>
+      <text x="568" y="24" font-size="12" fill="#e6e6e6">$26.49</text>
+      <text x="130" y="58" text-anchor="end" font-size="12" fill="#c9d1d9">Bright Data</text>
+      <rect x="140" y="44" width="359" height="20" fill="#58a6ff"/>
+      <text x="507" y="58" font-size="12" fill="#e6e6e6">$22.64</text>
+      <text x="130" y="92" text-anchor="end" font-size="12" fill="#c9d1d9">OpenAI</text>
+      <rect x="140" y="78" width="7" height="20" fill="#58a6ff"/>
+      <text x="155" y="92" font-size="12" fill="#e6e6e6">$0.47</text>
+    </svg>
+  </div>
+  <p class="caption">X API $26.4900 exactly (53.4%, chart label $26.49). Bright Data $22.6380 exactly (45.7%, chart label $22.64). OpenAI $0.4665925 exactly (0.9%, chart label $0.47). Bright Data is Web + Facebook + Instagram + LinkedIn + Reddit + TikTok. The fixed SERP piece inside Bright Data is $0.0015 &times; (539 + 539 + 539) = $2.4255, which is 10.7% of the Bright Data invoice. Vendor shares are largest-remainder tenths and sum to 100.0. Rows are ordered by value. The three 2dp labels sum to $49.60, which does not match the stat $49.59. The platform 2dp chart labels also sum to $49.60. The stat is the exact total rounded half up to $49.59, and the labels are not adjusted.</p>
+
+  <h2>Job pipeline</h2>
+  <table>
+    <thead>
+      <tr><th>Job type</th><th class="num">Spawned</th><th class="num">Completed</th><th class="num">Failed</th><th class="num">Cancelled</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>socialListeningSearchFacebook</td><td class="num">539</td><td class="num">539</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningSearchTwitter</td><td class="num">539</td><td class="num">539</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningSearchWeb</td><td class="num">539</td><td class="num">539</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningSearchLinkedin</td><td class="num">539</td><td class="num">539</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningSearchYoutube</td><td class="num">539</td><td class="num">539</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningSearchTiktok</td><td class="num">539</td><td class="num">539</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningSearchInstagram</td><td class="num">539</td><td class="num">539</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningSearchReddit</td><td class="num">539</td><td class="num">539</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>analyzeMentions</td><td class="num">4,324</td><td class="num">4,324</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningComputeMetrics</td><td class="num">551</td><td class="num">551</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningGenerateDigest</td><td class="num">27</td><td class="num">27</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningCollectScrape</td><td class="num">19</td><td class="num">19</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningTopicSync</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>socialListeningBrandSync</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">Counts are Mezmo histograms between 03:30 and 07:10 UTC. A group total was used only after it matched the histogram. The search-start histogram inside that window is 4,312 and matches the type rows. The 15-minute search-start buckets are 04:00 = 8, 04:15 = 0, 04:30 = 0, 04:45 = 0, 05:00 = 686, 05:15 = 550, 05:30 = 560, 05:45 = 550, 06:00 = 552, 06:15 = 628, 06:30 = 550, 06:45 = 217, and 07:00 = 11. Search starts at 07:10 or later are 0 through 07:15. Every search row completed every in-window start. <code>analyzeMentions</code> started 4,324 and completed 4,324, with 0 failed. <code>socialListeningComputeMetrics</code> started 551 and completed 551. <code>socialListeningCollectScrape</code> started 19 and completed 19, with 0 failed. The columns sum to 9,237 spawned, 9,237 completed, 0 failed, and 0 cancelled. <code>socialListeningGenerateDigest</code> logged 27 jobs, 23 production and 4 staging, so it has a row. Production digest saved 7 and 14 on 21 jobs and an empty list on 2 jobs. Staging digest saved 7 and 14 on 4 jobs. Every failed list was empty. <code>socialListeningBrandSync</code> is 2 because both production and staging logged. Staging search starts are 56, 7 on every platform. Metrics completed 551, production 544 and staging 7. Staging metrics equals the 7 staging keywords. Production metrics is 12 above the 532 production cron keywords (531 brand + 1 topic). This report does not assign those 12. Collect-scrape completions inside the window are TikTok 18 and Facebook 1. YouTube, Twitter, Web, Instagram, LinkedIn, and Reddit logged none. Running records are not gathered.</p>
+</div>
+</body>
+</html>
